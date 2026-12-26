@@ -30,9 +30,6 @@ The 3D opening is in `src/cloth/`. It lowers its own detail on slow devices, and
 
 ## Put it online
 
-Once, in the Firebase console, add another Hosting site to the same project. Then, in this folder:
+    npm run deploy
 
-    firebase target:apply hosting men YOUR_SITE_NAME --project YOUR_PROJECT_ID
-    npm run deploy -- --project YOUR_PROJECT_ID
-
-The `men` target is there on purpose. Without it, a deploy from this folder would replace the women's site.
+It goes to https://hand-picked-men.web.app. The address is set in `.firebaserc` as the `men` target. Keep that target: without it, a deploy from this folder would replace the women's site.

@@ -1,0 +1,4 @@
+{
+  "projects": { "default": "for-pretty-women" },
+  "targets": { "for-pretty-women": { "hosting": { "men": ["hand-picked-men"] } } }
+}
