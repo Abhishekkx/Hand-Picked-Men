@@ -1,0 +1,55 @@
+:root {
+  --cloth: #12251e; --cloth-2: #1b382e; --cloth-3: #2d4a3f; --chalk: #e9ece6; --paper: #dce0d8; --paper-2: #cbd1c7; --ink: #12201b; --silk: #e29b1a; --silk-deep: #a8690a;
+  --dim-ink: #46544d; --dim-chalk: #b3c0b8;
+  --display: 'Rozha One', 'Times New Roman', serif; --text: 'Anek Latin Variable', system-ui, sans-serif;
+  --pad: clamp(1.15rem, 4.2vw, 4.5rem); --z: 9px; --spring: cubic-bezier(.2, 1.3, .35, 1); --out: cubic-bezier(.16, 1, .3, 1); --in-out: cubic-bezier(.7, 0, .2, 1);
+  --tape: 0px;
+}
+@media (max-width: 760px) { :root { --tape: calc(4.1rem + env(safe-area-inset-bottom)); --z: 7px } }
+*, *::before, *::after { box-sizing: border-box }
+html { background: var(--cloth); -webkit-text-size-adjust: 100%; scrollbar-color: var(--cloth-3) var(--cloth) }
+html.held { overflow: hidden }
+body { margin: 0; background: var(--cloth); color: var(--ink); font: 450 1.0625rem/1.5 var(--text); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: clip }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0 }
+ul, ol { list-style: none }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; letter-spacing: -.012em; text-wrap: balance }
+p { text-wrap: pretty }
+img { display: block; max-width: 100%; height: auto; user-select: none }
+a { color: inherit; text-decoration: none }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation }
+main:focus { outline: 0 }
+:focus-visible { outline: 2px solid var(--silk); outline-offset: 4px }
+.paper :focus-visible { outline-color: var(--silk-deep) }
+::selection { background: var(--silk); color: var(--ink) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+
+/* pattern paper: the crosses and dots a tailor cuts against */
+.paper { background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%2312201b' stroke-opacity='.17'%3E%3Cpath d='M20 24h8M24 20v8'/%3E%3C/g%3E%3Ccircle cx='72' cy='72' r='1.1' fill='%2312201b' fill-opacity='.22'/%3E%3C/svg%3E") }
+.wool { background: #1c3a30 url(/cloth/wool.webp) 0 0 / 320px }
+.lining { background: linear-gradient(104deg, #b8770e, #eba62a 22%, #cf8a14 41%, #f1b23a 63%, #c17f10 82%, #e29b1a) }
+
+/* cloth cut with pinking shears */
+.pinked {
+  --m: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--z) * 2) 51%, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--z) * 2) 51%;
+  -webkit-mask: var(--m); mask: var(--m); -webkit-mask-repeat: round no-repeat; mask-repeat: round no-repeat;
+}
+.g-bottle { background: #2f5144 url(/cloth/ground-bottle.webp) } .g-slate { background: #71818b url(/cloth/ground-slate.webp) } .g-camel { background: #b89a69 url(/cloth/ground-camel.webp) } .g-stone { background: #b9c1b6 url(/cloth/ground-stone.webp) }
+:is(.g-bottle, .g-slate, .g-camel, .g-stone) { background-size: 200px } :is(.g-bottle, .g-slate, .g-camel, .g-stone)::before { content: ''; position: absolute; inset: 0; background: radial-gradient(110% 85% at 24% 6%, #ffffff36, #0000 62%), linear-gradient(160deg, #0000 55%, #0000002e) }
+/* wherever two cloths meet, the upper one was cut with shears */
+.joined { position: relative } .joined::before { content: ''; position: absolute; inset: -11px 0 auto; height: 12px; z-index: 3; background: var(--join); --m: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 24px 100%; -webkit-mask: var(--m); mask: var(--m); -webkit-mask-repeat: round no-repeat; mask-repeat: round no-repeat }
+
+/* page change: a length of cloth, silk side first */
+#sweep { position: fixed; inset: 0; z-index: 90; visibility: hidden; pointer-events: none }
+#sweep i { position: absolute; inset: -4vh 0; transform: translateY(112%); --z: 22px; -webkit-mask: var(--m); mask: var(--m); --m: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 44px 51%, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 44px 51%; -webkit-mask-repeat: round no-repeat; mask-repeat: round no-repeat }
+#sweep:not([data-state='rest']) { visibility: visible; pointer-events: auto }
+#sweep[data-state='cover'] i { transform: none; transition: transform .52s var(--in-out) }
+#sweep[data-state='cover'] .sweep-wool { transition-delay: .05s }
+#sweep[data-state='lift'] i { transform: translateY(-112%); transition: transform .56s var(--in-out) }
+#sweep[data-state='lift'] .sweep-silk { transition-delay: .07s }
+
+::view-transition-group(*) { animation-duration: .55s; animation-timing-function: var(--out) }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s }
+.shuffle::view-transition-old(root), .shuffle::view-transition-new(root) { animation-duration: .2s }
+
+.page { min-height: 100svh; padding-top: clamp(6rem, 11vw, 9rem) }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important } }

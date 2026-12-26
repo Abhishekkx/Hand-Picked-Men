@@ -1,0 +1,112 @@
+/* ---------- woven label button ---------- */
+.label { position: relative; display: inline-block; perspective: 500px; text-align: center; --face: #e9ece6; --thread: #d6dbd2; --word: #12201b; --tack: #a8690a }
+.label-silk { --face: #e8a326; --thread: #da9417; --word: #12201b; --tack: #12201b }
+.label-cloth { --face: #1b382e; --thread: #234539; --word: #e9ece6; --tack: #e29b1a }
+.label-under { position: absolute; inset: 3px 5px 0; background: linear-gradient(100deg, #b8770e, #f1b23a 45%, #c17f10); transform: translateY(5px); box-shadow: 0 10px 18px -8px #0008 }
+.label-silk .label-under { background: linear-gradient(100deg, #1b382e, #2d4a3f 45%, #16302a) }
+.label-face {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: .9rem; min-height: 3.35rem; padding: .3rem .55rem; color: var(--word); transform-origin: 50% 0; transition: transform .45s var(--spring);
+  background: linear-gradient(90deg, #0003, #0000 1.5rem calc(100% - 1.5rem), #0003), repeating-linear-gradient(0deg, var(--thread) 0 1px, #0000 1px 3px), repeating-linear-gradient(90deg, #ffffff1c 0 1px, #0000 1px 2px), var(--face);
+}
+.label b { font: 620 1.08rem/1.15 var(--text); font-stretch: 112%; letter-spacing: .002em; padding: .1em .35em 0; flex: 1 }
+.label-tack { flex: none; width: 10px; height: 36px; fill: none; stroke: var(--tack); stroke-width: 2.2; stroke-linecap: round; overflow: visible; stroke-dasharray: 10; transition: stroke-dashoffset .3s }
+@media (hover: hover) {
+  .label:hover .label-face { transform: rotateX(-24deg) }
+  .label:hover .label-tack path { filter: none } .label:hover .label-tack { stroke-dashoffset: 3 }
+}
+.label:active .label-face { transform: translateY(4px); transition-duration: .08s }
+
+/* ---------- chalk marks ---------- */
+.chalk { position: absolute; left: 0; bottom: -.28em; width: 100%; height: .5em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; overflow: visible; pointer-events: none }
+.chalk path { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .5s var(--out), opacity .1s; vector-effect: non-scaling-stroke }
+:is(a, button):is([aria-current], [aria-pressed='true']) > .chalk path, .foot nav a:hover .chalk path, .plain .chalk path, .plan-sum .chalk path { stroke-dashoffset: 0; opacity: 1 }
+@media (hover: hover) { :is(a, button):hover > .chalk path { stroke-dashoffset: 0; opacity: 1 } .plain:hover > .chalk path, .plan-sum a:hover > .chalk path { animation: chalk .5s var(--out) } }
+@keyframes chalk { from { stroke-dashoffset: 1 } }
+.plain { position: relative; min-height: 2.75rem; padding: 0 .1rem; font-weight: 600 } .plain .chalk { bottom: .35em }
+
+/* ---------- top bar ---------- */
+.top { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.1rem var(--pad); pointer-events: none; transition: transform .5s var(--out) }
+.top.is-off { transform: translateY(-120%) } .top:focus-within { transform: none }
+.top > * { pointer-events: auto }
+.word { position: relative; font: 400 1.42rem/1 var(--display); color: var(--chalk); padding: .62rem .95rem .56rem; background: repeating-linear-gradient(0deg, #234539 0 1px, #0000 1px 3px), #17312a; box-shadow: 0 8px 18px -10px #000a }
+.word::before, .word::after { content: ''; position: absolute; top: 5px; bottom: 5px; border-left: 2px dashed var(--silk) } .word::before { left: 5px } .word::after { right: 5px }
+.top nav { display: flex; gap: .35rem 1.9rem; font-weight: 600; color: var(--chalk); padding: .45rem 1.2rem .5rem; background: repeating-linear-gradient(0deg, #234539 0 1px, #0000 1px 3px), #17312a; box-shadow: 0 8px 18px -10px #000a }
+.top nav a { position: relative; padding: .25rem 0 } .top nav .chalk { bottom: -.1em }
+.skip { position: absolute; left: var(--pad); top: 1rem; z-index: 2; background: var(--silk); padding: .8rem 1rem; font-weight: 650; transform: translateY(-300%) } .skip:focus { transform: none }
+
+/* ---------- tailor's tape ---------- */
+.tape { display: none }
+@media (max-width: 760px) {
+  .top nav { display: none } .top { padding-block: calc(.8rem + env(safe-area-inset-top)) .8rem }
+  .tape { position: fixed; inset: auto 0 0; z-index: 45; display: grid; grid-template-columns: repeat(4, 1fr); height: var(--tape); padding-bottom: env(safe-area-inset-bottom); background: linear-gradient(#f0b53c, #dd9a1e 60%, #cc890f); color: var(--ink); box-shadow: 0 -10px 24px -12px #000b; animation: reel .6s var(--out) }
+  .tape-marks { position: absolute; inset: 0 0 auto; height: 15px; display: flex; justify-content: space-around } .tape-marks i { width: 1.5px; height: 100%; background: var(--ink); transform-origin: 0 0; transition: transform .5s var(--spring) }
+  .tape a { position: relative; display: grid; justify-items: center; align-content: end; gap: .05rem; padding-bottom: .42rem; font: 620 .78rem/1.2 var(--text); opacity: .72; transition: opacity .2s } .tape a[aria-current] { opacity: 1 }
+  .tape svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linejoin: round; stroke-linecap: round; transition: transform .4s var(--spring) } .tape a[aria-current] svg { transform: translateY(-2px) scale(1.08) } .tape a:active svg { transform: scale(.86) }
+  .tape-count { position: absolute; top: 14px; left: calc(50% + 12px); min-width: 1.15rem; padding: .08rem .25rem 0; background: var(--ink); color: var(--chalk); font: 650 .72rem/1.1rem var(--text); text-align: center }
+}
+@keyframes reel { from { transform: translateX(-100%) } }
+
+/* ---------- code finder ---------- */
+.finder { display: grid; gap: .6rem; color: var(--chalk); --cell: 3.35rem } .finder > label { font-weight: 600 }
+.finder-row { display: flex; align-items: stretch; gap: .7rem } .cells { position: relative; display: flex; gap: .3rem }
+.cells input { position: absolute; inset: 0; width: 100%; z-index: 2; opacity: 0; font-size: 1rem; border: 0; cursor: text }
+.cell { position: relative; display: grid; place-items: center; width: calc(var(--cell) * .82); height: var(--cell); background: repeating-linear-gradient(0deg, #d6dbd2 0 1px, #0000 1px 3px), var(--chalk); color: var(--ink); font: 400 calc(var(--cell) * .6)/1 var(--display); font-style: normal; overflow: hidden; transition: transform .3s var(--spring) }
+.cell::after { content: ''; position: absolute; inset: 4px; border: 1.5px dashed #12201b59 } .is-here .cell::after { border-color: #12201b8c }
+.cell em { font-style: normal; opacity: .24 } .cell b { font-weight: 400; animation: stamp .32s var(--spring) }
+.cell.is-next { transform: translateY(-4px) } .cell.is-next::after { border: 2px dashed var(--silk-deep) }
+@keyframes stamp { from { transform: translateY(-70%) scale(1.5); opacity: 0 } }
+.cells:has(:focus-visible) { outline: 2px solid var(--silk); outline-offset: 5px }
+.finder-go { position: relative; padding: .1rem 1.15rem 0; font: 640 1.05rem/1 var(--text); font-stretch: 112%; color: var(--ink); background: linear-gradient(104deg, #d48f16, #f1b23a 50%, #d48f16); background-size: 200% 100%; transition: background-position .5s var(--out), transform .15s }
+.finder-go::before { content: ''; position: absolute; inset: 4px; border: 1.5px dashed #12201b80 } .finder-go:hover { background-position: 100% 0 } .finder-go:active { transform: translateY(3px) }
+.finder-say { min-height: 1.5em; font-weight: 550; color: #ffd68a } .finder-say a { text-decoration: underline; text-underline-offset: .2em }
+.finder-big { --cell: clamp(4.4rem, 11vw, 8.4rem); gap: 1rem } .finder-big > label { font-size: 1.2rem } .finder-big .finder-go { font-size: clamp(1.1rem, 1.8vw, 1.5rem); padding-inline: clamp(1.1rem, 2.4vw, 2.4rem) } .finder-big .cells { gap: clamp(.35rem, .8vw, .7rem) }
+@media (max-width: 560px) { .finder-big .finder-row { flex-direction: column } .finder-big .cells { justify-content: space-between } .finder-big .cell { width: 23.5%; height: 6.4rem; --cell: 6.2rem } .finder-big .finder-go { min-height: 3.6rem } }
+
+/* ---------- swatch ---------- */
+.swatch { position: relative; --x: 0; --y: 0 }
+.swatch-link { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; perspective: 1100px }
+.swatch-stack { position: relative; grid-column: 1 / -1; aspect-ratio: 4 / 5; margin-bottom: .75rem }
+.swatch-stack > :is(i.pinked, .swatch-front) { position: absolute; inset: 0; display: block }
+.swatch-shade { background: #12201b; opacity: .22; transform: translate(4px, 7px); transition: transform .5s var(--out), opacity .5s }
+.swatch-lining { background: linear-gradient(104deg, #b8770e, #eba62a 32%, #cf8a14 55%, #f1b23a 80%, #c17f10); transform: scale(.985) }
+.swatch-front { transform-origin: 50% 0; transition: transform .55s var(--out); overflow: hidden }
+.is-cut, .is-photo { position: relative }
+.is-cut { width: 100%; height: 100%; object-fit: contain; padding: 5% 4% } .is-photo { width: 100%; height: 100%; object-fit: contain }
+.swatch-pin { position: absolute; left: 50%; top: 14px; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff6dd, #e0b050 28%, #94640f 72%); box-shadow: 2px 5px 4px #0006 }
+.ticket { position: absolute; right: -5px; bottom: 9%; padding: .42rem .7rem .3rem 1.5rem; font: 400 1.22rem/1 var(--display); letter-spacing: .02em; color: var(--ink); background: radial-gradient(circle at .78rem 50%, #0000 4px, var(--chalk) 4.5px); clip-path: polygon(.62rem 0, 100% 0, 100% 100%, .62rem 100%, 0 70%, 0 30%); transform-origin: 100% 50%; transition: transform .45s var(--spring) }
+.swatch-name { font: 400 1.22rem/1.12 var(--display) } .swatch-price { font-weight: 620; font-size: 1.08rem; font-stretch: 108%; padding-right: 2.9rem; line-height: 1.4 }
+@media (hover: hover) and (pointer: fine) {
+  .swatch-link:hover .swatch-front { transform: rotateX(calc(-15deg - var(--y) * 13deg)) rotateY(calc(var(--x) * 9deg)) }
+  .swatch-link:hover .swatch-shade { transform: translate(6px, 13px); opacity: .32 } .swatch-link:hover .ticket { transform: translateX(-7px) rotate(-3deg) }
+}
+.swatch-link:active .swatch-front { transform: rotateX(-7deg) }
+.save { position: absolute; right: -.35rem; bottom: -.55rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center }
+.save svg { width: 27px; height: 27px; fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible } .save-dash { stroke: currentColor; stroke-width: 2.6; stroke-dasharray: 4.4 4.4; opacity: .62; transition: opacity .2s } .save-tick { stroke: var(--silk-deep); stroke-width: 5; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0 }
+.save[aria-pressed='true'] .save-tick { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .45s var(--out) } .save[aria-pressed='true'] .save-dash { stroke: var(--paper); stroke-width: 1.4; opacity: 1; stroke-dasharray: 2.5 3 }
+@media (hover: hover) { .save:hover .save-dash { opacity: 1 } }
+.save-word { position: static; width: auto; min-height: 2.75rem; display: inline-flex; align-items: center; gap: .5rem; font-weight: 600 }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2.2rem, 4vw, 3.6rem) clamp(1rem, 2.4vw, 2.4rem) }
+@media (max-width: 1080px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.9rem 1rem } .swatch-link { grid-template-columns: 1fr } .swatch-name { font-size: 1.08rem } .swatch-price { padding: 0 } .swatch-pin { width: 12px; height: 12px; margin-left: -6px; top: 11px } .ticket { font-size: 1.05rem } }
+.ghost { aspect-ratio: 4 / 5; border: 2px dashed #12201b40; animation: wait 1.4s infinite alternate } @keyframes wait { to { opacity: .35 } }
+
+/* ---------- loader ---------- */
+.loader { position: fixed; inset: 0; z-index: 100; overflow: hidden }
+.flap { position: absolute; inset: 0; transition: transform 1.05s var(--in-out) } .flap-l { clip-path: polygon(0 0, 62% 0, 50% 58%, 50% 100%, 0 100%) } .flap-r { clip-path: polygon(61.9% 0, 100% 0, 100% 100%, 49.9% 100%, 49.9% 58%) }
+.is-open .flap-l { transform: translateX(-66%) rotate(-7deg) } .is-open .flap-r { transform: translateX(66%) rotate(7deg) } .is-open .lining { transition-delay: .13s }
+.loader-mid { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.2rem; color: var(--chalk); transition: opacity .18s } .is-open .loader-mid { opacity: 0 }
+.loader-mid p { font: 400 clamp(2rem, 5vw, 3.2rem)/1 var(--display) } .seam { position: relative; width: min(60vw, 23rem); height: 12px }
+.seam-line { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--silk) 0 14px, #0000 14px 22px) 0 50% / 100% 3px no-repeat; clip-path: inset(0 100% 0 0) }
+.needle { position: absolute; left: -4px; top: 1px; width: 92px; height: 10px; fill: #f2f4ef; overflow: visible } .needle .eye { stroke: #12251e; stroke-width: 2; stroke-linecap: round }
+
+/* ---------- foot: the inside of the jacket ---------- */
+.foot { position: relative; margin-top: clamp(5rem, 11vw, 10rem); padding: clamp(4rem, 9vw, 8rem) var(--pad) calc(2.5rem + var(--tape)); display: grid; grid-template-columns: 1fr auto; gap: clamp(3rem, 6vw, 5rem) 3rem; align-items: end; color: var(--ink); background: linear-gradient(104deg, #c17f10, #eba62a 18%, #cf8a14 37%, #f1b23a 58%, #c98613 79%, #e8a326) }
+.home .foot { margin-top: 0 }
+.foot-edge { position: absolute; inset: -1px 0 auto; height: 26px; background: linear-gradient(#0a1712, #1b382e); --m: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 28px 100%; -webkit-mask: var(--m); mask: var(--m); -webkit-mask-repeat: round no-repeat; mask-repeat: round no-repeat }
+.foot .finder { color: var(--ink) } .foot .finder-say { color: var(--ink) } .foot .finder-go { background: repeating-linear-gradient(0deg, #234539 0 1px, #0000 1px 3px), var(--cloth-2); color: var(--chalk) } .foot .finder-go::before { border-color: var(--silk) } .foot :focus-visible, .foot .cells:has(:focus-visible) { outline-color: var(--ink) }
+.foot-find { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 2rem 4rem; align-items: end } .foot h2 { font-size: clamp(2.8rem, 7.4vw, 7rem); line-height: .9 }
+.foot-label { justify-self: start; padding: 1.35rem 2.2rem 1.1rem; text-align: center; color: var(--chalk); background: repeating-linear-gradient(0deg, #234539 0 1px, #0000 1px 3px), #17312a; box-shadow: 0 2px 0 #0004; outline: 2px dashed #7a4c06; outline-offset: -7px }
+.foot-label p:first-child { font: 400 2.1rem/1 var(--display) } .foot-label p + p { font-weight: 550; margin-top: .35rem }
+.foot nav { display: flex; flex-wrap: wrap; gap: .2rem 1.8rem; font-weight: 620 } .foot nav a { position: relative; padding: .7rem 0 } .foot nav .chalk { bottom: .15em }
+.foot-fine { grid-column: 1 / -1; max-width: 46rem; font-weight: 520 }
+@media (max-width: 900px) { .foot, .foot-find { grid-template-columns: minmax(0, 1fr) } }

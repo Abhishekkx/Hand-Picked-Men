@@ -1,0 +1,123 @@
+/* ---------- opening ---------- */
+.story { height: 520svh; background: var(--cloth); color: var(--chalk) }
+.story-view { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(90% 80% at 62% 42%, #1a342b, #0f201a 75%) }
+.story canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.story h1 { position: absolute; left: var(--pad); bottom: clamp(1.6rem, 5vh, 3.4rem); font-size: min(12.6vw, 23.5vh); line-height: .84; letter-spacing: -.025em; text-shadow: 0 .02em .14em #0a1712a6 }
+.story h1 span { display: block; will-change: transform; white-space: nowrap } .story h1 span + span { margin-left: .02em }
+.story-start { position: absolute; right: var(--pad); bottom: clamp(2rem, 6vh, 4rem); display: grid; gap: .5rem; justify-items: stretch; transition: opacity .3s, visibility .3s } .story:not([data-step='0']):not(.is-flat) .story-start { opacity: 0; visibility: hidden }
+.beat { position: absolute; left: var(--pad); bottom: 11vh; max-width: min(44rem, 46vw); display: grid; gap: 1.1rem; justify-items: start; visibility: hidden; transition: visibility 0s .4s }
+.beat h2 { font-size: clamp(2.7rem, 6vw, 6.2rem); line-height: .92 } .beat p { max-width: 27rem; font-size: 1.2rem; line-height: 1.42; color: #d4dcd5 } .beat .label { margin-top: .6rem }
+.beat > * { opacity: 0; transform: translateY(1.6rem); transition: opacity .3s, transform .6s var(--out) }
+.story[data-step='1'] .beat[data-n='1'], .story[data-step='2'] .beat[data-n='2'], .story[data-step='3'] .beat[data-n='3'] { visibility: visible; transition-delay: 0s }
+.story[data-step='1'] .beat[data-n='1'] > *, .story[data-step='2'] .beat[data-n='2'] > *, .story[data-step='3'] .beat[data-n='3'] > * { opacity: 1; transform: none; transition-delay: .05s } .story .beat > * + * { transition-delay: .12s !important }
+.beat[data-n='1'], .beat[data-n='2'] { padding: 0; text-shadow: 0 0 1.2em #0a1712, 0 0 .5em #0a1712 }
+.story.is-flat { height: auto } .is-flat .story-view { position: relative } .story-wool { position: absolute; inset: 0; background: linear-gradient(100deg, #0a1712d9, #0a171240 60%, #0a1712b3), url(/cloth/wool.webp) 0 0 / 320px } .story-still { position: absolute; right: 6vw; top: 9vh; width: auto; height: 74vh } .is-flat .beat { display: none }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .story { height: 430svh } .story h1 { bottom: auto; top: calc(5.6rem + env(safe-area-inset-top)); font-size: min(15.7vw, 13.5svh); line-height: .88 }
+  .story-start { left: var(--pad); right: var(--pad); bottom: calc(var(--tape) + 1.5rem) } .story-start .finder-row { justify-content: space-between } .story-start .cells { flex: 1 } .story-start .cell { flex: 1; width: auto }
+  .beat { right: var(--pad); max-width: 36rem; bottom: calc(var(--tape) + 2rem); gap: .8rem } .beat h2 { font-size: clamp(2.5rem, 11.4vw, 5rem) } .beat p { font-size: 1.08rem } .story-still { height: 46vh; right: 50%; transform: translateX(50%); top: 30vh }
+}
+
+/* ---------- swatch bunch ---------- */
+.bunch { --join: var(--paper); height: calc(100svh + (var(--n) - 1) * 62svh) }
+.bunch-view { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 5.5rem); align-items: center; padding: 0 var(--pad) }
+.bunch h2 { font-size: clamp(3rem, 6.8vw, 7rem); line-height: .88 }
+.bunch-stack { position: relative; height: min(74svh, 46vw); aspect-ratio: 4 / 5; margin-top: 6svh; perspective: 1900px; perspective-origin: 50% 30% }
+.bunch-cards { position: absolute; inset: 0 } .leaf { position: absolute; inset: 0; transform-origin: 50% 0; transform-style: preserve-3d; will-change: transform; --z: 12px }
+.leaf-in { position: absolute; inset: 0; display: block; transform-style: preserve-3d }
+.leaf-face, .leaf-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden } .leaf-back { transform: rotateX(180deg) }
+.leaf-face::after { content: ''; position: absolute; inset: 0; background: #0f1f19; opacity: var(--dim, 0) } .leaf-face img { position: absolute; inset: 0 }
+.rivet { position: absolute; z-index: 60; left: 50%; top: 12px; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; background: radial-gradient(circle, #6b4708 0 4px, #0000 4.5px), radial-gradient(circle at 34% 28%, #fff3cf, #e2b254 30%, #94640f 76%); box-shadow: 3px 7px 7px #0005 }
+.bunch-say { display: grid; gap: .7rem; justify-items: start } .bunch-say > * { animation: say .5s var(--out) both } .bunch-say > :nth-child(2) { animation-delay: .04s } .bunch-say > :nth-child(3) { animation-delay: .08s } .bunch-say > :nth-child(4) { animation-delay: .12s }
+@keyframes say { from { opacity: 0; transform: translateY(1.1rem) } }
+.bunch-code { font: 400 1.5rem/1 var(--display); color: var(--silk-deep) } .bunch h3 { font-size: clamp(1.9rem, 3vw, 3rem) } .bunch-note { color: var(--dim-ink); font-size: 1.12rem; max-width: 24rem } .bunch-price { font: 640 1.7rem/1.2 var(--text); font-stretch: 108% } .bunch-price span { font-size: 1.05rem; font-weight: 500; color: var(--dim-ink) }
+.bunch-act { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: .4rem }
+@media (max-width: 1080px) { .bunch-view { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; padding-top: 6.5rem } .bunch h2 { grid-column: 1 / -1 } .bunch-stack { height: min(66svh, 58vw); margin: 0 } }
+@media (max-width: 760px) {
+  .bunch { height: calc(100svh + (var(--n) - 1) * 46svh) } .bunch-view { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 4.9rem var(--pad) calc(var(--tape) + .8rem) }
+  .bunch h2 { font-size: 2.35rem; margin-bottom: .9rem } .bunch-stack { flex: 1; min-height: 0; height: auto; align-self: center; max-width: 100%; margin-bottom: 1rem } .bunch h3 { font-size: 1.62rem } .bunch-say { gap: .3rem; min-height: 11.2rem; align-content: start } .bunch-note { display: none } .bunch-price { font-size: 1.35rem } .bunch-code { font-size: 1.2rem } .rivet { width: 26px; height: 26px; margin-left: -13px }
+}
+@media (prefers-reduced-motion: reduce) { .bunch { height: auto } .bunch-view { position: static; height: auto; display: block; padding-block: 6rem } .bunch-stack { height: auto; aspect-ratio: auto; margin: 2rem 0 } .bunch-cards { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1.5rem } .leaf { position: relative; aspect-ratio: 4 / 5 } .rivet, .bunch-say { display: none } }
+
+/* ---------- bolts on the shelf ---------- */
+.bolts { --join: #0a1712; background: linear-gradient(#0a1712, #14271f 30%, #0d1c16); padding: 6svh 0 } .home { overflow-x: clip }
+.bolts li { position: relative; height: max(10.2svh, 4.7rem); margin-bottom: .55svh } .bolts li:nth-child(even) { padding-left: 5vw } .bolts li:nth-child(odd) { padding-right: 9vw } .bolts li:nth-child(3n) { padding-right: 3vw }
+.bolt-move { height: 100%; will-change: transform }
+.bolt { position: relative; display: flex; align-items: center; gap: 1.5rem; height: 100%; padding: 0 clamp(1.2rem, 4vw, 4rem) 0 clamp(4.2rem, 8vw, 8rem); color: var(--chalk); transition: transform .6s var(--out) }
+.bolts li:nth-child(even) .bolt { flex-direction: row-reverse; padding: 0 clamp(4.2rem, 8vw, 8rem) 0 clamp(1.2rem, 4vw, 4rem) }
+.bolt.is-pale { color: var(--ink) }
+.bolt-cloth { position: absolute; inset: 0; background-size: 240px; box-shadow: 0 14px 18px -10px #000 } .bolt-cloth::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0000005c, #ffffff30 20%, #ffffff14 36%, #0000 52%, #0006 84%, #000000b8) }
+.bolt.is-pale .bolt-cloth::after { background: linear-gradient(#0000003d, #ffffff38 22%, #0000 50%, #0000003d 84%, #00000099) }
+.bolt-end { position: absolute; left: 0; top: 0; bottom: 0; aspect-ratio: .52; transform: translateX(-46%); background: url(/cloth/bolt-end.webp) 0 0 / 100% 100% }
+.bolts li:first-child .bolt-end, .bolts li:nth-child(odd) .bolt-end { left: clamp(1.4rem, 3vw, 3rem) } .bolts li:nth-child(odd) .bolt-cloth { left: clamp(1.4rem, 3vw, 3rem) }
+.bolts li:nth-child(even) .bolt-end { left: auto; right: clamp(1.4rem, 3vw, 3rem); transform: translateX(46%) } .bolts li:nth-child(even) .bolt-cloth { right: clamp(1.4rem, 3vw, 3rem) }
+.bolt-name { position: relative; font: 400 min(5.6vw, 6.4svh)/1 var(--display); letter-spacing: -.015em; white-space: nowrap; text-shadow: 0 1px 10px #0a171280 } .is-pale .bolt-name { text-shadow: 0 1px 12px #fff8 }
+.bolt-count { position: relative; font-weight: 620; white-space: nowrap } .bolt-peek { position: relative; margin-left: auto; display: flex; gap: .4rem; height: 100% } .bolts li:nth-child(even) .bolt-peek { margin: 0 auto 0 0 }
+.bolt-peek img { height: 190%; width: auto; align-self: center; filter: drop-shadow(0 10px 8px #0006); opacity: 0; visibility: hidden; transform: translateY(46%) rotate(9deg) scale(.8); transition: transform .55s var(--spring), opacity .2s, visibility .2s } .bolt-peek .is-photo { height: 150% }
+.bolts li:has(:hover, :focus-visible) { z-index: 2 }
+@media (hover: hover) { .bolt:hover { transform: translateX(2.2vw) } .bolts li:nth-child(even) .bolt:hover { transform: translateX(-2.2vw) } }
+.bolt:is(:hover, :focus-visible) img { opacity: 1; visibility: visible; transform: rotate(-3deg) } .bolt:is(:hover, :focus-visible) img:nth-child(2) { transform: rotate(2deg); transition-delay: .05s } .bolt:is(:hover, :focus-visible) img:nth-child(3) { transform: rotate(6deg); transition-delay: .1s }
+@media (max-width: 760px) { .bolts { padding: 3rem 0 } .bolts li { height: 5rem; margin-bottom: .3rem } .bolt { gap: .8rem; padding: 0 1.2rem 0 3.7rem } .bolts li:nth-child(even) .bolt { padding: 0 3.7rem 0 1.2rem } .bolt-name { font-size: min(7.1vw, 2.3rem) } .bolt-count { font-size: .95rem } .bolt-peek { display: none } .bolt-cloth { background-size: 190px } }
+
+/* ---------- what's the plan ---------- */
+.plan { --join: var(--paper); padding: clamp(5rem, 10vw, 9rem) var(--pad) clamp(7rem, 12vw, 11rem); display: grid; grid-template-columns: minmax(16rem, 1fr) 2.15fr; gap: clamp(2rem, 5vw, 5rem); align-items: start } .plan-ask { position: sticky; top: 6.5rem }
+.plan h2 { font-size: clamp(2.8rem, 5.4vw, 5.6rem); line-height: .9; margin-bottom: 2rem }
+.plan-list { display: grid; justify-items: start } .plan-list button { position: relative; font: 400 clamp(1.45rem, 2.1vw, 2rem)/1 var(--display); padding: .42em 0; opacity: .55; transition: opacity .2s, transform .4s var(--out) } .plan-list button[aria-pressed='true'] { opacity: 1; transform: translateX(.6rem) } .plan-list button:hover { opacity: 1 } .plan-list .chalk { color: var(--silk-deep); bottom: 0 }
+.plan-sum { margin-top: 1.8rem; font-weight: 550; max-width: 19rem } .plan-sum a { position: relative; display: inline-block; font-weight: 650; padding: .3rem 0 } .plan-sum .chalk { bottom: -.05em }
+.plan-look { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0 clamp(1rem, 2vw, 2rem) }
+.dealt { grid-column: span 2; padding: 0 8%; opacity: 0 } .in .dealt { animation: deal .85s var(--out) calc(var(--i) * .1s) both } .dealt:nth-child(even) { margin-top: 5rem } .dealt:nth-child(n + 3) { margin-top: 1.4rem } .dealt:nth-child(4) { margin-top: 6.4rem }
+@keyframes deal { from { opacity: 0; transform: perspective(1200px) translate3d(-34vw, -30vh, 260px) rotateX(48deg) rotateZ(-26deg) } to { opacity: 1; transform: none } }
+@media (max-width: 1080px) { .plan { grid-template-columns: minmax(0, 1fr) } .plan-ask { position: static; min-width: 0 } .plan h2 { margin-bottom: 1.2rem } .plan-list { display: flex; gap: 0 1.7rem; overflow-x: auto; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) .5rem; scrollbar-width: none } .plan-list button { flex: none; white-space: nowrap; min-height: 3rem; font-size: 1.5rem } .plan-list button[aria-pressed='true'] { transform: none } .plan-sum { max-width: none; margin-top: .9rem } .dealt { padding: 0 } }
+@media (max-width: 760px) { .dealt:nth-child(even) { margin-top: 2.6rem } .dealt:nth-child(4) { margin-top: 4rem } }
+
+/* ---------- all picks ---------- */
+.picks > :not(.foot, dialog) { margin-inline: var(--pad) } .picks-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem } .picks h1 { font-size: clamp(3.4rem, 10vw, 9.5rem); line-height: .86 } .picks-head p { font-weight: 600; min-height: 1.5em }
+.picks-bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 1.5rem; margin: 2.2rem 0 1.8rem !important; padding: .55rem var(--pad); background: var(--cloth-2); color: var(--chalk); background: repeating-linear-gradient(0deg, #234539 0 1px, #0000 1px 3px), #17312a }
+.picks-bar::after { content: ''; position: absolute; inset: 100% 0 auto; height: 9px; background: #17312a; --m: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 100%; -webkit-mask: var(--m); mask: var(--m); -webkit-mask-repeat: round no-repeat; mask-repeat: round no-repeat }
+.kinds { flex: 1; display: flex; gap: 0 1.7rem; overflow-x: auto; scrollbar-width: none; font-weight: 600 } .kinds button { position: relative; flex: none; min-height: 2.9rem; white-space: nowrap } .kinds .chalk { bottom: .2em; color: var(--silk) }
+.fit { flex: none; display: flex; align-items: center; gap: .6rem; min-height: 2.9rem; font-weight: 620; color: var(--ink); background: linear-gradient(#f0b53c, #d8951a); padding: .1rem 1rem 0 } .fit svg { width: 32px; fill: none; stroke: currentColor; stroke-width: 1.8 } .fit b { background: var(--ink); color: var(--chalk); min-width: 1.4rem; padding: .1rem .35rem 0; text-align: center; line-height: 1.3 }
+.fit:active { transform: translateY(2px) }
+
+.sheet { width: min(34rem, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; overflow: visible; color: var(--chalk); background: repeating-linear-gradient(0deg, #234539 0 1px, #0000 1px 3px), #17312a } .sheet[open] { animation: sheet .5s var(--out) } .sheet::backdrop { background: #0a1712a6; animation: dim .3s } @keyframes sheet { from { transform: translateX(100%) } } @keyframes dim { from { opacity: 0 } }
+.sheet::before { content: ''; position: absolute; inset: 0 100% 0 auto; width: 13px; background: var(--silk); --m: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left / 100% 26px; -webkit-mask: var(--m); mask: var(--m); -webkit-mask-repeat: no-repeat round; mask-repeat: no-repeat round }
+.sheet-in { height: 100%; overflow: auto; overscroll-behavior: contain; padding: 2.2rem clamp(1.3rem, 5vw, 2.6rem) 0; display: grid; gap: 1.8rem; align-content: start }
+.choice { display: flex; flex-wrap: wrap; gap: .5rem .5rem } .choice legend { font: 400 1.7rem/1 var(--display); margin-bottom: .8rem; padding: 0 } .choice label { position: relative; cursor: pointer } .choice input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+.choice span { display: flex; align-items: center; min-height: 2.75rem; padding: .1rem 1rem 0; font-weight: 600; border: 1.5px dashed #b3c0b880; transition: background .2s, color .2s } .choice span:hover { border-color: var(--chalk) } .choice :checked + span { background: var(--chalk); color: var(--ink); border: 1.5px solid var(--chalk) } .choice :focus-visible + span { outline: 2px solid var(--silk); outline-offset: 3px }
+.sheet-act { position: sticky; bottom: 0; display: flex; align-items: center; gap: 1.5rem; padding: 1.1rem 0 calc(1.3rem + env(safe-area-inset-bottom)); background: linear-gradient(#17312a00, #17312a 30%) } .sheet-act .label { flex: 1 }
+@media (max-width: 760px) {
+  .picks-bar { padding-right: 0; gap: 0; margin-top: 1.4rem !important } .kinds { padding-right: 7.5rem; scroll-padding: 1rem } .fit { position: fixed; z-index: 44; right: var(--pad); bottom: calc(var(--tape) + .9rem); box-shadow: 0 12px 20px -8px #000a; min-height: 3.1rem }
+  .sheet { width: 100vw; height: auto; max-height: 86dvh; margin: auto 0 0 } .sheet-in { max-height: 86dvh } @keyframes sheet { from { transform: translateY(100%) } }
+  .sheet::before { inset: auto 0 100%; width: auto; height: 10px; --m: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 20px 100%; -webkit-mask-repeat: round no-repeat; mask-repeat: round no-repeat }
+}
+
+/* ---------- one piece ---------- */
+.piece-top { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6.5rem); padding: 0 var(--pad); align-items: start }
+.shot { --z: 13px; position: relative; aspect-ratio: 4 / 5; overflow: hidden } .piece-top > .shot { width: min(100%, max(20rem, (100svh - 10.5rem) * .8)); justify-self: center } .piece-top > .shot img { will-change: transform }
+.photos { display: grid; gap: 1rem; justify-items: center; min-width: 0 } .photos-track { display: flex; width: min(100%, max(20rem, (100svh - 16rem) * .8)); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain } .photos-track .shot { flex: none; width: 100%; scroll-snap-align: center }
+.photos-nav { display: flex; gap: .55rem; max-width: 100%; overflow-x: auto; padding: 6px; scrollbar-width: none } .photos-nav button { flex: none; width: 4.1rem; opacity: .62; transition: opacity .2s, transform .35s var(--spring) } .photos-nav button[aria-current] { opacity: 1; outline: 2px dashed var(--silk-deep); outline-offset: 2px } .photos-nav button:hover { opacity: 1; transform: translateY(-3px) }
+.facts { display: grid; gap: 1.1rem; justify-items: start; position: sticky; top: 6.5rem } .facts-code { display: flex; gap: .22rem } .facts-code i { font: 400 1.35rem/1 var(--display); padding: .42rem .5rem .3rem; background: var(--chalk); outline: 1.5px dashed #12201b66; outline-offset: -3px }
+.facts h1 { font-size: clamp(2.6rem, 5vw, 5rem); line-height: .94 } .facts-note { font-size: 1.22rem; line-height: 1.42; color: var(--dim-ink); max-width: 31rem } .facts-price { font: 640 2.3rem/1 var(--text); font-stretch: 108% }
+.facts-act { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem } .buy .label { min-width: 15rem } .buy-price { display: none } .facts-said { min-height: 1.5em; font-weight: 600 }
+.care { width: 100%; max-width: 34rem; background: repeating-linear-gradient(0deg, #dfe3dc 0 1px, #0000 1px 3px), #f0f2ed; padding: 1.5rem 1.5rem 1.6rem; position: relative; box-shadow: 0 14px 22px -18px #0008 } .care::before { content: ''; position: absolute; inset: 7px 10px auto; border-top: 2px dashed var(--silk-deep) }
+.care div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .5rem 0 } .care dt { font-weight: 640 } .care a { text-decoration: underline; text-decoration-color: var(--silk-deep); text-decoration-thickness: 2px; text-underline-offset: .22em }
+.facts-fine { color: var(--dim-ink) } .kin { padding: clamp(5rem, 9vw, 8rem) var(--pad) 0 } .kin h2 { font-size: clamp(2.4rem, 5vw, 4.6rem); margin-bottom: 2rem } .kin .grid, .find-new .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+@media (max-width: 1080px) { .kin .swatch-link, .find-new .swatch-link { grid-template-columns: minmax(0, 1fr) } .kin .swatch-price, .find-new .swatch-price { padding: 0 } }
+@media (max-width: 760px) {
+  .piece { padding-top: 5rem; --tape: calc(5.1rem + env(safe-area-inset-bottom)) } .piece-top { grid-template-columns: minmax(0, 1fr); gap: 1.4rem } .facts { position: static; gap: .8rem } .kin .grid, .find-new .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } .care div { grid-template-columns: 7rem 1fr }
+  .buy { position: fixed; z-index: 45; inset: auto 0 0; padding: .8rem var(--pad) calc(.9rem + env(safe-area-inset-bottom)); background: linear-gradient(#17312a, #0f201a) } .buy { display: flex; align-items: center; gap: 1.2rem; color: var(--chalk) } .buy .label { flex: 1; min-width: 0 } .buy-price { display: block; font: 640 1.55rem/1 var(--text); font-stretch: 104% } .facts-price { display: none } .photos-track { width: 100% }
+}
+
+/* ---------- code, how, empty ---------- */
+.find, .how { position: relative; color: var(--chalk); background: var(--cloth) } .find-wool { position: absolute; inset: 0; background: linear-gradient(115deg, #0a1712e6 5%, #0a171266 38%, #0a1712d9 58%, #0a171280 78%, #0a1712e6), url(/cloth/wool.webp) 0 0 / 320px } .find > :not(i), .how > :not(i) { position: relative }
+.find-in { padding: 4svh var(--pad) 0; display: grid; gap: clamp(2rem, 5vh, 3.5rem); min-height: 62svh; align-content: center } .find h1 { font-size: clamp(2.9rem, 8vw, 7.5rem); line-height: .88; max-width: 11em } .find .finder-big { --cell: clamp(4.4rem, 13vw, 11rem) }
+.find-new { padding: 5rem var(--pad) 0 } .find-new h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); margin-bottom: 1.8rem } .find .save, .find .save-dash { color: var(--chalk) } .find .save-tick { stroke: var(--silk) } .find .save[aria-pressed='true'] .save-dash { stroke: var(--cloth) }
+.how h1 { font-size: clamp(2.9rem, 8.4vw, 8rem); line-height: .88; padding: 2svh var(--pad) 0; max-width: 12em } .how ol { padding: 8vw var(--pad) 0; display: grid; gap: clamp(4rem, 9vw, 9rem) }
+.how li { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 7vw, 8rem); align-items: center } .how li:nth-child(even) svg { order: 2 } .how li svg { width: 100%; height: min(66svh, 40rem); fill: #2d4a3f00; stroke: #d5ddd4; stroke-width: 3.5; stroke-linecap: round; transition: fill 1s 1.1s; overflow: visible } .how li svg path { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.9s var(--in-out) } .how li.in svg { fill: #2d4a3fb3 } .how li.in svg path { stroke-dashoffset: 0 }
+.how h2 { font-size: clamp(2.2rem, 4.6vw, 4.4rem); line-height: .95 } .how li p { margin-top: 1.1rem; font-size: 1.22rem; line-height: 1.45; color: #cdd6ce; max-width: 29rem }
+.money { margin-top: clamp(5rem, 10vw, 9rem); padding: 0 var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 7vw, 8rem) } .money div { display: grid; gap: 1.1rem; justify-items: start; max-width: 33rem; font-size: 1.12rem } .money .label { margin-top: .6rem }
+@media (max-width: 760px) { .how li, .money { grid-template-columns: minmax(0, 1fr); gap: 1.4rem } .how li:nth-child(even) svg { order: 0 } .how li svg { height: 44svh } }
+.blank { display: grid; grid-template-columns: auto minmax(0, 34rem); justify-content: center; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding: 2rem var(--pad) } .blank > svg { height: min(52svh, 30rem); fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round } .blank > svg path:first-child { stroke-dasharray: 1 1; animation: draw 2s var(--in-out) both } .blank .grain { stroke-dasharray: 16 12; opacity: .5; stroke-width: 3 } @keyframes draw { from { stroke-dashoffset: 1 } }
+.opening { padding: clamp(5rem, 11vw, 10rem) 0 }
+.blank :is(h1, h2) { font-size: clamp(2.4rem, 5.5vw, 5rem) !important; line-height: .92 !important } .blank p { margin: 1.2rem 0 1.8rem; font-size: 1.15rem; max-width: 28rem }
+@media (max-width: 760px) { .blank { grid-template-columns: minmax(0, 1fr); justify-items: start } .blank > svg { height: 28svh } }
+.picks .blank { padding-inline: 0 }
